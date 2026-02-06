@@ -1,14 +1,20 @@
 from board import *
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+from menu import *
+from profil import *
 
 
-# Press the green button in the gutter to run the script.
+def initialize_directory():
+    if not os.path.exists('data'):
+        os.makedirs('data')
+
+
 if __name__ == '__main__':
-    print_hi('PyCharm')
+    initialize_directory()
 
-    display_grille(create_grille(6, 7))
+    p = profil_login_or_create()
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    pause(message="Initialisation du programme, appuyez sur ENTREE...")
+    menu_principal(p)
+
+
+
